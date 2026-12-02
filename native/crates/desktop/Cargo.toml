@@ -1,0 +1,11 @@
+[package]
+name = "soundcloud-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+player-core.workspace = true
+native-audio.workspace = true
+iced.workspace = true
+rfd.workspace = true

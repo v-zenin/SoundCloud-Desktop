@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/player-core", "crates/audio", "crates/desktop"]
+default-members = ["crates/desktop"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+player-core = { path = "crates/player-core" }
+native-audio = { path = "crates/audio" }
+rodio = { version = "=0.22.2", default-features = false, features = ["playback", "mp3", "mp4", "flac", "vorbis", "wav"] }
+iced = { version = "=0.13.1", features = ["tokio"] }
+rfd = "=0.17.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
